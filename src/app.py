@@ -57,8 +57,12 @@ def upload_video():
         tasks[task_id]["status"] = "completed"
         tasks[task_id]["progress"] = 100
         
-        # 添加分段数据到问答系统
-        qa_system.add_segments_data(task_id, result.get("segments", []))
+        # 添加分段数据和转录文本到问答系统
+        qa_system.add_segments_data(
+            task_id, 
+            result.get("segments", []), 
+            result.get("transcript", "")
+        )
         
         return jsonify({
             "task_id": task_id,
@@ -98,7 +102,7 @@ def get_summary(task_id):
     
     return jsonify({
         "task_id": task_id,
-        "segments": task.get("segments", []),
+        # "segments": task.get("segments", []),
         "transcript": task.get("transcript", ""),
         "summary": task.get("summary", "")
     })
@@ -133,7 +137,7 @@ def get_config():
     runtime_config = config.get_runtime_config()
     return jsonify({
         "torch_device": runtime_config.get("torch_device", "cpu"),
-        "summary_model_source": runtime_config.get("summary_model_source", "local")
+        "summary_model_source": runtime_config.get("summary_model_source", "restful")
     })
 
 

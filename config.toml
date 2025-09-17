@@ -3,15 +3,16 @@
 torch_device = "cpu"
 
 # 模型源：local | ollama | restful
-summary_model_source = "ollama"
+summary_model_source = "restful"
 
 [ollama]
 host = "http://localhost:11434"
-model = "qwen3:4b"
+model = "qwen3:8b"
 
 [restful]
-endpoint = "http://localhost:8000/v1/completions"
-api_key = "your_api_key"
+endpoint = "https://api.deepseek.com/chat/completions"
+api_key = "sk-db698cc54538485281ab21cb2d1db996"
+model = "deepseek-chat"
 
 [storage]
 # 临时文件目录

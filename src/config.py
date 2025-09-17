@@ -13,15 +13,16 @@ class Config:
         default_config = {
             "runtime": {
                 "torch_device": "cpu",
-                "summary_model_source": "local"
+                "summary_model_source": "ollama"
             },
             "ollama": {
                 "host": "http://localhost:11434",
-                "model": "qwen:4b"
+                "model": "qwen:8b"
             },
             "restful": {
                 "endpoint": "http://localhost:8000/v1/completions",
-                "api_key": "your_api_key"
+                "api_key": "your_api_key",
+                "model": "your_model"
             },
             "storage": {
                 "temp_dir": "./temp",
