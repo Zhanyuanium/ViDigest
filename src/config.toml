@@ -1,0 +1,20 @@
+[runtime]
+# 设备选择：cpu | cuda | rocm
+torch_device = "cpu"
+
+# 模型源：local | ollama | restful
+summary_model_source = "ollama"
+
+[ollama]
+host = "http://localhost:11434"
+model = "qwen3:4b"
+
+[restful]
+endpoint = "http://localhost:8000/v1/completions"
+api_key = "your_api_key"
+
+[storage]
+# 临时文件目录
+temp_dir = "./temp"
+# 模型缓存路径
+model_cache_dir = "./.cache"
