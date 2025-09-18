@@ -10,7 +10,7 @@ from model_adapter import model_adapter
 
 class VideoProcessor:
     """
-    视频处理器，负责视频分段和内容提取
+    视频处理器，负责视频内容提取
     """
 
     def __init__(self):
@@ -79,16 +79,9 @@ class VideoProcessor:
         # 生成摘要
         summary = self._generate_summary(transcript)
         
-        # 检测场景并分段
-        segments = self._detect_scenes(video_path, transcript)
-        
-        # 为每个分段添加文本内容
-        segments = self._add_segment_text(segments, transcript)
-        
         return {
             "task_id": task_id,
             "status": "completed",
-            "segments": segments,
             "transcript": transcript,
             "summary": summary
         }
@@ -118,57 +111,6 @@ class VideoProcessor:
             # 返回默认文本以防失败
             return "Audio transcription failed."
 
-    def _detect_scenes(self, video_path: str, transcript: str) -> List[Dict]:
-        """
-        检测视频场景变化并分段
-        
-        Returns:
-            分段信息列表
-        """
-        # 简化实现：基于转录文本的简单分段
-        # 实际实现中应使用OpenCV进行场景检测
-        words = transcript.split()
-        if len(words) < 20:
-            # 如果文本很短，只创建一个段落
-            return [{"start": 0.0, "end": 10.0, "summary": "Short video content"}]
-        
-        # 简单地将文本分为3段
-        segment_length = len(words) // 3
-        segments = []
-        for i in range(3):
-            start_idx = i * segment_length
-            end_idx = start_idx + segment_length if i < 2 else len(words)
-            segment_text = " ".join(words[start_idx:end_idx])
-            
-            # 简化的开始和结束时间
-            start_time = i * 10.0
-            end_time = (i + 1) * 10.0
-            
-            segments.append({
-                "start": start_time,
-                "end": end_time,
-                "summary": f"Content segment {i+1}: {segment_text[:50]}..."
-            })
-            
-        return segments
-
-    def _add_segment_text(self, segments: List[Dict], transcript: str) -> List[Dict]:
-        """
-        为分段添加文本内容
-        
-        Args:
-            segments: 分段列表
-            transcript: 完整转录文本
-            
-        Returns:
-            添加了文本内容的分段列表
-        """
-        # 简化实现：将完整转录文本添加到每个分段
-        # 实际实现中应该根据分段的时间戳提取对应的文本
-        for segment in segments:
-            segment["text"] = transcript
-            
-        return segments
 
     def _generate_summary(self, transcript: str) -> str:
         """
@@ -184,7 +126,10 @@ class VideoProcessor:
             self.logger.info("Generating summary...")
             
             # 构造提示词
-            prompt = {"system": f"你是一个音频记录专家，接下来我会给你一些音频转写成的文本，缺失了标点符号、可能有听错的字词，请你理解并用中文简要总结其内容，得到大纲/会议记录/摘要。你仅需要回答出结果，无需额外解释或寒暄。", "user": transcript}
+            prompt = {
+                "system": f"你是一个音频记录专家，接下来我会给你一些音频转写成的文本，缺失了标点符号、可能有听错的字词，请你理解并用中文简要总结其内容，得到大纲/会议记录/摘要。你仅需要回答出结果，无需额外解释或寒暄。",
+                "user": transcript
+            }
             
             # 使用模型适配器生成摘要
             summary = model_adapter.generate(prompt)

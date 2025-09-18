@@ -13,9 +13,25 @@ class QASystem:
 
     def __init__(self):
         self.logger = logging.getLogger(__name__)
+        self.video_data = {}  # 存储各任务的视频数据（转录文本和摘要）
         self.segments_data = {}  # 存储各任务的分段数据
         self.tfidf_vectorizers = {}  # 存储各任务的TF-IDF向量化器
         self.tfidf_matrices = {}  # 存储各任务的TF-IDF矩阵
+
+    def add_video_data(self, task_id: str, transcript: str, summary: str):
+        """
+        添加任务的视频数据
+        
+        Args:
+            task_id: 任务ID
+            transcript: 视频转录文本
+            summary: 视频摘要
+        """
+        self.video_data[task_id] = {
+            "transcript": transcript,
+            "summary": summary
+        }
+        self.logger.info(f"Video data added for task {task_id}")
 
     def add_segments_data(self, task_id: str, segments: List[Dict], transcript: str = None):
         """
@@ -128,38 +144,31 @@ class QASystem:
         self.logger.info(f"Answering question for task {task_id}: {question}")
         
         # 检查任务是否存在
-        if task_id not in self.segments_data:
+        if task_id not in self.video_data:
             return {
                 "error": f"Task {task_id} not found"
             }
         
-        # 使用TF-IDF搜索相关分段
-        relevant_indices = self._search_relevant_segments(task_id, question)
-        segments = self.segments_data[task_id]
+        # 获取视频数据
+        video_data = self.video_data[task_id]
+        transcript = video_data.get("transcript", "")
+        summary = video_data.get("summary", "")
         
-        # 获取相关分段
-        relevant_segments = [segments[i] for i in relevant_indices if i < len(segments)]
-        
-        # 构造上下文
-        context_parts = []
-        for i, idx in enumerate(relevant_indices):
-            if idx < len(segments):
-                segment = segments[idx]
-                text = segment.get("text", segment.get("summary", ""))
-                context_parts.append(f"Segment {i+1}: {text}")
-        
-        context = "\n".join(context_parts)
+        # 构造上下文（使用完整转录文本）
+        context = f"Video Transcript:\n{transcript}\n\nVideo Summary:\n{summary}"
         
         # 构造提示词
-        prompt = f"Based on the following video content segments, please answer the question: {question}\n\nVideo segments:\n{context}"
+        prompt = {
+            "system": f"请依据给出的音频转写内容，回答以下问题：",
+            "user": f"转写内容：{context}\n问题：{question}"
+        }
         
         # 生成回答
         answer = model_adapter.generate(prompt)
         
         return {
             "question": question,
-            "answer": answer,
-            "source_segments": relevant_indices
+            "answer": answer
         }
 
 

@@ -57,11 +57,11 @@ def upload_video():
         tasks[task_id]["status"] = "completed"
         tasks[task_id]["progress"] = 100
         
-        # 添加分段数据和转录文本到问答系统
-        qa_system.add_segments_data(
+        # 添加视频数据到问答系统
+        qa_system.add_video_data(
             task_id, 
-            result.get("segments", []), 
-            result.get("transcript", "")
+            result.get("transcript", ""), 
+            result.get("summary", "")
         )
         
         return jsonify({
