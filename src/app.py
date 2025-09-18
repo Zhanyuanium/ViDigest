@@ -1,7 +1,7 @@
 import os
 import uuid
 import logging
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from config import config
 from video_processor import video_processor
 from qa_system import qa_system
@@ -10,8 +10,8 @@ from qa_system import qa_system
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# 创建Flask应用
-app = Flask(__name__)
+# 创建Flask应用，设置静态文件目录
+app = Flask(__name__, static_folder='../frontend', static_url_path='')
 
 # 存储任务状态
 tasks = {}
@@ -20,10 +20,7 @@ tasks = {}
 @app.route('/')
 def index():
     """首页"""
-    return jsonify({
-        "message": "Video Summary System API",
-        "version": "0.1.0"
-    })
+    return send_from_directory(app.static_folder, 'index.html')
 
 
 @app.route('/upload', methods=['POST'])

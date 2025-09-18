@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViDigest - 视频智能摘要系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1>ViDigest - 视频智能摘要系统</h1>
+            <p>上传视频，自动生成摘要和时间线，支持问答交互</p>
+        </header>
+
+        <main>
+            <!-- 视频上传区域 -->
+            <section class="section" id="upload-section">
+                <h2>上传视频</h2>
+                <div class="upload-area" id="upload-area">
+                    <p>点击选择视频文件或拖拽文件到此处</p>
+                    <p class="video-info">支持常见视频格式，建议大小不超过100MB</p>
+                    <button class="upload-btn" id="upload-btn">选择视频文件</button>
+                    <input type="file" class="file-input" id="file-input" accept="video/*">
+                </div>
+                <div id="file-name"></div>
+                <button class="upload-btn" id="submit-btn" style="display: none;">上传视频</button>
+            </section>
+
+            <!-- 处理状态区域 -->
+            <section class="section hidden" id="status-section">
+                <h2>处理状态</h2>
+                <div class="status-text" id="status-text">等待处理...</div>
+                <div class="status-bar">
+                    <div class="status-progress" id="status-progress"></div>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="section result-section" id="result-section">
+                <h2>视频摘要</h2>
+                <div class="summary-content" id="summary-content">
+                    <!-- 摘要内容将在这里显示 -->
+                </div>
+
+                <h3>视频文字稿</h3>
+                <div class="transcript-content" id="transcript-content">
+                    <!-- 文字稿内容将在这里显示 -->
+                </div>
+
+                <!-- 问答区域 -->
+                <div class="qa-section">
+                    <h2>问答交互</h2>
+                    <input type="text" class="question-input" id="question-input" placeholder="请输入您的问题...">
+                    <button class="ask-btn" id="ask-btn">提问</button>
+                    <div class="answer-content" id="answer-content">
+                        <!-- 回答内容将在这里显示 -->
+                    </div>
+                    <div class="error" id="qa-error"></div>
+                </div>
+            </section>
+
+            <!-- 错误信息区域 -->
+            <div class="error" id="global-error"></div>
+        </main>
+
+        <footer>
+            <p>ViDigest - 视频智能摘要系统 &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

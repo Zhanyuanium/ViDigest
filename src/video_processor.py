@@ -132,7 +132,7 @@ class VideoProcessor:
             }
             
             # 使用模型适配器生成摘要
-            summary = model_adapter.generate(prompt)
+            summary = model_adapter.generate(prompt).replace("%n", "\n")
             
             if summary:
                 self.logger.info("Summary generated successfully")
