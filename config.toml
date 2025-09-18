@@ -10,8 +10,8 @@ host = "http://localhost:11434"
 model = "qwen3:8b"
 
 [restful]
-endpoint = "https://api.deepseek.com/chat/completions"
-api_key = "sk-db698cc54538485281ab21cb2d1db996"
+endpoint = ""
+api_key = ""
 model = "deepseek-chat"
 
 [storage]
